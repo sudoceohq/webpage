@@ -64,8 +64,11 @@ test('work leads with the public ThriftyStack repository', async ({ page }) => {
   await page.goto('/work/');
   await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', 'Selected work by Egor Markowskij. ThriftyStack is the main public project.');
   const titles = page.locator('article h3');
-  await expect(titles).toHaveText(['ThriftyStack', 'Document Recognition & Review', 'Provider-Agnostic OCR Engine', 'LibraCircu']);
+  await expect(titles).toHaveText(['ThriftyStack', 'Kleam', 'Document Recognition & Review', 'Provider-Agnostic OCR Engine', 'LibraCircu']);
   await expect(page.getByRole('link', { name: 'Platform repository on GitHub' })).toHaveAttribute('href', 'https://github.com/ThriftyStack/platform');
+  await expect(page.getByRole('link', { name: 'Source on GitHub' })).toHaveAttribute('href', 'https://github.com/sudoceohq/kleam');
+  await expect(page.getByRole('link', { name: 'Latest release' })).toHaveAttribute('href', 'https://github.com/sudoceohq/kleam/releases/latest');
+  await expect(page.getByRole('link', { name: 'Browser preview' })).toHaveAttribute('href', 'https://sudoceohq.github.io/kleam/');
   await expect(page.getByRole('link', { name: contactCta })).toHaveAttribute('href', '/contact/');
   const body = await page.locator('body').innerText();
   for (const phrase of withdrawn) expect(body, phrase).not.toContain(phrase);
